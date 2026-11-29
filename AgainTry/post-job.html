@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a Job &amp; Admin Panel - CareerRoute</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-box">CR</span>
+        <span>CareerRoute</span>
+      </a>
+      <a href="login.html" class="login-btn">Login or Create Account</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="floating-menu">
+      <a href="index.html" class="menu-item"><span>💼</span>Explore Jobs</a>
+      <a href="apply.html" class="menu-item"><span>📋</span>My Applications</a>
+      <a href="profile.html" class="menu-item"><span>👤</span>My Profile</a>
+      <a href="post-job.html" class="menu-item active"><span>➕</span>Post a Job</a>
+      <a href="post-job.html#admin-panel" class="menu-item"><span>🛡️</span>Admin Panel</a>
+    </nav>
+
+    <!-- Company Post a Job Form -->
+    <section class="card">
+      <h2 class="section-title">Post a New Job</h2>
+      <p class="section-sub">Add a new opening for students and job seekers</p>
+
+      <form action="#admin-panel">
+        <div class="two-col">
+          <div class="form-box">
+            <label>Job Title *</label>
+            <input type="text" placeholder="e.g. Junior Web Developer" required>
+          </div>
+          <div class="form-box">
+            <label>Company Name *</label>
+            <input type="text" placeholder="e.g. Zomato" required>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="form-box">
+            <label>City *</label>
+            <input type="text" placeholder="e.g. Bengaluru" required>
+          </div>
+          <div class="form-box">
+            <label>Yearly Salary *</label>
+            <input type="text" placeholder="e.g. ₹12 LPA" required>
+          </div>
+        </div>
+
+        <div class="form-box">
+          <label>Job Details *</label>
+          <textarea rows="3" placeholder="Write simple job details and required skills..." required></textarea>
+        </div>
+
+        <button type="submit" class="mmt-btn btn-small">Publish Job</button>
+      </form>
+    </section>
+
+    <!-- Admin Moderation Panel -->
+    <section id="admin-panel" class="card">
+      <h2 class="section-title">Admin Moderation Panel</h2>
+      <p class="section-sub">Approve genuine company posts and block fake listings</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Job ID</th>
+            <th>Company &amp; Role</th>
+            <th>Salary</th>
+            <th>Status</th>
+            <th>Admin Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#101</td>
+            <td><strong>Zomato</strong> — Frontend Web Developer</td>
+            <td>₹12 - 16 LPA</td>
+            <td><span class="badge-green">Approved</span></td>
+            <td><a href="index.html" class="link-blue">View Live</a></td>
+          </tr>
+          <tr>
+            <td>#102</td>
+            <td><strong>Razorpay</strong> — Backend Engineer</td>
+            <td>₹16 - 22 LPA</td>
+            <td><span class="badge-yellow">Pending Check</span></td>
+            <td>
+              <label><input type="radio" name="m1" checked> Approve</label>
+              <label><input type="radio" name="m1"> Reject</label>
+            </td>
+          </tr>
+          <tr>
+            <td>#103</td>
+            <td><strong>Fake Work From Home</strong> — Data Typing</td>
+            <td>₹15 LPA</td>
+            <td><span class="badge-red">Blocked (Spam)</span></td>
+            <td>Removed</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-flex">
+      <span><strong>CareerRoute</strong> — Simple Job Board Portal</span>
+      <span>Group Roll No: RK4P26EFA13, RK4P26EFA14, RK4P26EFA15</span>
+    </div>
+  </footer>
+
+</body>
+</html>

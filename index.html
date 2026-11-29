@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerBridge — Curated Job Board</title>
+  <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="logo">Career<span>Bridge</span></div>
+    <nav class="nav-links">
+      <button class="nav-btn active" onclick="showSection('jobs-section', this)">Browse Jobs</button>
+      <button class="nav-btn" onclick="showSection('tracker-section', this)">Saved & Tracker</button>
+      <button class="nav-btn" onclick="showSection('profile-section', this)">My Profile</button>
+      <button class="nav-btn" onclick="showSection('post-section', this)">Post a Job</button>
+      <button class="nav-btn" onclick="showSection('admin-section', this)">Admin Panel</button>
+    </nav>
+    <div class="user-status">
+      <span id="current-user-label">Demo Student (Job Seeker)</span>
+      <button class="accent-btn" onclick="toggleAuthBox()">Switch / Login</button>
+    </div>
+  </header>
+
+  <!-- Collapsible Login / Registration Box -->
+  <div id="auth-box" class="container auth-box" style="display: none;">
+    <div class="auth-header">
+      <div>
+        <h3>Account Login & Role Switcher</h3>
+        <p class="subtext">Register with your details or switch between Job Seeker and Admin roles.</p>
+      </div>
+      <button class="secondary-btn" onclick="toggleAuthBox()">Close ✕</button>
+    </div>
+    <form id="auth-form" onsubmit="handleAuth(event)">
+      <div class="form-row">
+        <input type="text" id="auth-name" placeholder="Full Name" required>
+        <input type="email" id="auth-email" placeholder="Email Address" required>
+        <input type="password" id="auth-password" placeholder="Password (min 4 chars)" required>
+        <select id="auth-role">
+          <option value="seeker">Role: Job Seeker</option>
+          <option value="admin">Role: Admin / Recruiter</option>
+        </select>
+        <button type="submit" class="primary-btn">Save & Continue</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="container">
+
+    <!-- SECTION 1: BROWSE & SEARCH JOBS -->
+    <section id="jobs-section" class="page-section">
+      <div class="hero-banner">
+        <span class="hero-tag">VERIFIED OPPORTUNITIES</span>
+        <h1>Find work that fits your skills.</h1>
+        <p>Search roles by title, company, or skill—bookmark openings and track every application in one place.</p>
+        
+        <!-- Search and Filter Controls -->
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="Search job title, company, or skill (e.g., C++, HTML)..." onkeyup="renderJobs()">
+          <select id="type-filter" onchange="renderJobs()">
+            <option value="All">All Job Types</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Internship">Internship</option>
+            <option value="Remote">Remote</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Summary Counters -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <h2 id="stat-jobs">0</h2>
+          <p>Live Openings</p>
+        </div>
+        <div class="stat-card">
+          <h2 id="stat-saved">0</h2>
+          <p>Saved Bookmarks</p>
+        </div>
+        <div class="stat-card">
+          <h2 id="stat-applied">0</h2>
+          <p>Applications Sent</p>
+        </div>
+      </div>
+
+      <!-- Job Listings Container -->
+      <div class="section-header">
+        <h2 class="section-title">Approved Job Openings</h2>
+        <span class="subtext">Green tags match your profile skills</span>
+      </div>
+      <div id="job-list" class="job-grid"></div>
+    </section>
+
+    <!-- SECTION 2: SAVED JOBS & APPLICATION TRACKER -->
+    <section id="tracker-section" class="page-section" style="display: none;">
+      <h2 class="section-title">Application Status Tracker</h2>
+      <div class="card table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Job Role</th>
+              <th>Company</th>
+              <th>Applied Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="applications-table-body"></tbody>
+        </table>
+      </div>
+
+      <h2 class="section-title" style="margin-top: 32px;">Saved / Bookmarked Jobs</h2>
+      <div id="saved-jobs-list" class="job-grid"></div>
+    </section>
+
+    <!-- SECTION 3: PROFILE & RESUME MANAGEMENT -->
+    <section id="profile-section" class="page-section" style="display: none;">
+      <h2 class="section-title">Candidate Profile & Resume</h2>
+      <div class="two-col">
+        <!-- Edit Form -->
+        <div class="card">
+          <h3>Edit Candidate Details</h3>
+          <p class="subtext" style="margin-bottom: 14px;">Updating your skills automatically highlights matching jobs on the board.</p>
+          <form onsubmit="saveProfile(event)">
+            <label>Full Name *</label>
+            <input type="text" id="prof-name" placeholder="e.g., Robart Phukan" required>
+
+            <label>Email Address *</label>
+            <input type="email" id="prof-email" placeholder="e.g., name@example.com" required>
+
+            <label>Key Skills (comma separated) *</label>
+            <input type="text" id="prof-skills" placeholder="e.g., C++, HTML, CSS, JavaScript" required>
+
+            <label>Portfolio / GitHub / LinkedIn Link</label>
+            <input type="text" id="prof-link" placeholder="e.g., github.com/username">
+
+            <label>Resume Summary *</label>
+            <textarea id="prof-bio" rows="4" placeholder="Write a short summary about your education and projects..." required></textarea>
+
+            <button type="submit" class="primary-btn">Save Profile</button>
+          </form>
+        </div>
+
+        <!-- Live Resume Preview -->
+        <div class="card profile-preview">
+          <span class="badge badge-green">Live Resume Card</span>
+          <h3 id="prev-name" style="margin-top: 14px;">Your Name</h3>
+          <p id="prev-email" class="subtext">your.email@example.com</p>
+          <hr>
+          <p class="preview-label">Verified Skills</p>
+          <div id="prev-skills-tags" class="skills-row" style="margin-bottom: 14px;"></div>
+          <p class="preview-label">Portfolio / Link</p>
+          <p id="prev-link" style="margin-bottom: 14px;">Not added yet</p>
+          <p class="preview-label">About / Summary</p>
+          <p id="prev-bio" class="subtext">Complete the form to generate your structured candidate profile.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: POST A NEW JOB -->
+    <section id="post-section" class="page-section" style="display: none;">
+      <h2 class="section-title">Post a New Job Opening</h2>
+      <div class="card form-box">
+        <p class="subtext" style="margin-bottom: 16px;">Submitted jobs go to the Admin Panel for approval before appearing publicly.</p>
+        <form onsubmit="postJob(event)">
+          <label>Job Title *</label>
+          <input type="text" id="job-title" placeholder="e.g., Junior Frontend Developer" required>
+
+          <label>Company Name *</label>
+          <input type="text" id="job-company" placeholder="e.g., Verdant Tech" required>
+
+          <div class="form-row">
+            <div style="flex: 1;">
+              <label>Location *</label>
+              <input type="text" id="job-location" placeholder="e.g., Bengaluru / Remote" required>
+            </div>
+            <div style="flex: 1;">
+              <label>Job Type *</label>
+              <select id="job-type">
+                <option value="Full-Time">Full-Time</option>
+                <option value="Internship">Internship</option>
+                <option value="Remote">Remote</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div style="flex: 1;">
+              <label>Salary / Stipend *</label>
+              <input type="text" id="job-salary" placeholder="e.g., ₹6,50,000 / year" required>
+            </div>
+            <div style="flex: 1;">
+              <label>Required Skills (comma separated) *</label>
+              <input type="text" id="job-skills" placeholder="e.g., HTML, CSS, JavaScript" required>
+            </div>
+          </div>
+
+          <label>Job Description & Responsibilities *</label>
+          <textarea id="job-desc" rows="4" placeholder="Describe the role, eligibility, and responsibilities..." required></textarea>
+
+          <button type="submit" class="primary-btn">Submit Job for Review</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ADMIN MODERATION PANEL -->
+    <section id="admin-section" class="page-section" style="display: none;">
+      <div id="admin-warning" class="warning-box">
+        <span>You are viewing as a <strong>Job Seeker</strong>. Switch to Admin mode to approve jobs or update applicant statuses.</span>
+        <button class="accent-btn" onclick="quickAdminSwitch()">Enable Admin Mode</button>
+      </div>
+
+      <div id="admin-controls">
+        <h2 class="section-title">Admin Moderation: Job Listings</h2>
+        <div class="card table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Moderation Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-jobs-body"></tbody>
+          </table>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 32px;">Admin Moderation: Candidate Applications</h2>
+        <div class="card table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidate Name</th>
+                <th>Candidate Skills</th>
+                <th>Applied Role</th>
+                <th>Application Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-apps-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Job Details Popup Modal -->
+  <div id="job-modal" class="modal-backdrop" style="display: none;" onclick="closeModalOnBg(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modal-type" class="badge badge-amber">Full-Time</span>
+          <h2 id="modal-title" style="margin-top: 8px;">Job Title</h2>
+          <p id="modal-company" class="job-company">Company Name</p>
+        </div>
+        <button class="secondary-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-meta">
+        <span><strong>Location:</strong> <span id="modal-location"></span></span>
+        <span><strong>Compensation:</strong> <span id="modal-salary"></span></span>
+      </div>
+      <hr>
+      <p class="preview-label">Required Skills</p>
+      <div id="modal-skills" class="skills-row" style="margin-bottom: 14px;"></div>
+      <p class="preview-label">Role Overview</p>
+      <p id="modal-desc" class="job-desc"></p>
+      <div class="job-actions" style="margin-top: 20px;">
+        <button id="modal-apply-btn" class="primary-btn">Apply Now</button>
+        <button id="modal-save-btn" class="secondary-btn">Save Job</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">Action completed</div>
+
+  <footer class="footer">
+    <p>CareerBridge Job Board Portal — Group: RK4P26EFA13, RK4P26EFA14, RK4P26EFA15</p>
+    <button class="reset-link" onclick="resetDemoData()">Reset Demo Data</button>
+  </footer>
+
+  <script src="script2.js"></script>
+</body>
+</html>

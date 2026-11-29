@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkBoard — Job Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div>
+        <div class="logo-box">
+          <span class="logo-badge">WB</span>
+          <div>
+            <h1>WorkBoard</h1>
+            <p>Simple Job Portal</p>
+          </div>
+        </div>
+
+        <nav class="menu">
+          <button class="menu-btn active" data-page="page-jobs" onclick="showPage('page-jobs')">Find Jobs</button>
+          <button class="menu-btn" data-page="page-saved" onclick="showPage('page-saved')">Saved & Applied</button>
+          <button class="menu-btn" data-page="page-resume" onclick="showPage('page-resume')">My Resume</button>
+          <button class="menu-btn" data-page="page-post" onclick="showPage('page-post')">Post a Job</button>
+          <button class="menu-btn" data-page="page-admin" onclick="showPage('page-admin')">Admin</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="profile-chip">
+          <strong id="sidebar-name">Robart Phukan</strong>
+          <span id="sidebar-role">Role: Job Seeker</span>
+        </div>
+        <button class="btn btn-yellow full" onclick="openModal('login-modal')">Login / Switch Role</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+      <!-- Top Live Summary Strip -->
+      <div class="summary-bar">
+        <div class="summary-item bg-yellow">
+          <strong id="count-jobs">0</strong>
+          <span>Open Jobs</span>
+        </div>
+        <div class="summary-item bg-blue">
+          <strong id="count-saved">0</strong>
+          <span>Saved Jobs</span>
+        </div>
+        <div class="summary-item bg-white">
+          <strong id="count-applied">0</strong>
+          <span>Applied</span>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           PAGE 1: FIND JOBS
+      ===================================================== -->
+      <section id="page-jobs" class="page">
+        <div class="page-head">
+          <div>
+            <h2>Open Jobs</h2>
+            <p class="sub">Search by job title, company, or skill.</p>
+          </div>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="search-row">
+          <input type="text" id="search-box" placeholder="Search role, company, or skill (e.g. HTML, C++, Analyst)..." oninput="renderJobs()">
+          <select id="type-select" onchange="renderJobs()">
+            <option value="All">All Types</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Internship">Internship</option>
+            <option value="Remote">Remote</option>
+          </select>
+        </div>
+
+        <!-- Job List Container -->
+        <div id="jobs-container" class="job-list"></div>
+      </section>
+
+      <!-- =====================================================
+           PAGE 2: SAVED & APPLIED
+      ===================================================== -->
+      <section id="page-saved" class="page" style="display: none;">
+        <div class="page-head">
+          <div>
+            <h2>Jobs You Applied To</h2>
+            <p class="sub">Track updates from companies in real time.</p>
+          </div>
+        </div>
+
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Applied On</th>
+                <th>Status</th>
+                <th>Option</th>
+              </tr>
+            </thead>
+            <tbody id="applied-table"></tbody>
+          </table>
+        </div>
+
+        <h2 style="margin: 28px 0 12px;">Your Saved Jobs</h2>
+        <div id="saved-container" class="job-list"></div>
+      </section>
+
+      <!-- =====================================================
+           PAGE 3: MY RESUME
+      ===================================================== -->
+      <section id="page-resume" class="page" style="display: none;">
+        <div class="page-head">
+          <div>
+            <h2>My Resume</h2>
+            <p class="sub">Update your details before applying to jobs.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Edit Your Info</h3>
+            <form onsubmit="saveResume(event)" style="margin-top: 14px;">
+              <label>Full Name *</label>
+              <input type="text" id="res-name" required>
+
+              <label>Email *</label>
+              <input type="email" id="res-email" required>
+
+              <label>Skills (comma separated) *</label>
+              <input type="text" id="res-skills" required>
+
+              <label>GitHub or LinkedIn Link</label>
+              <input type="text" id="res-link">
+
+              <label>About You *</label>
+              <textarea id="res-about" rows="4" required></textarea>
+
+              <button type="submit" class="btn btn-black">Save Resume</button>
+            </form>
+          </div>
+
+          <div class="card resume-box">
+            <span class="tag tag-blue">Live Resume Card</span>
+            <h3 id="view-name" style="margin-top: 12px; font-size: 22px;"></h3>
+            <p id="view-email" class="sub"></p>
+            <hr>
+            <p class="mini-label">Skills</p>
+            <div id="view-skills" class="skill-row" style="margin-bottom: 16px;"></div>
+            <p class="mini-label">Profile Link</p>
+            <p id="view-link" style="margin-bottom: 16px;"></p>
+            <p class="mini-label">About</p>
+            <p id="view-about" class="sub"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           PAGE 4: POST A JOB
+      ===================================================== -->
+      <section id="page-post" class="page" style="display: none;">
+        <div class="page-head">
+          <div>
+            <h2>Post a New Job</h2>
+            <p class="sub">New jobs go to the Admin page for approval first.</p>
+          </div>
+        </div>
+
+        <div class="card narrow">
+          <form onsubmit="addJob(event)">
+            <label>Job Title *</label>
+            <input type="text" id="post-title" placeholder="e.g. Junior Web Designer" required>
+
+            <label>Company Name *</label>
+            <input type="text" id="post-company" placeholder="e.g. Verdant Studio" required>
+
+            <div class="row-2">
+              <div>
+                <label>Place / City *</label>
+                <input type="text" id="post-place" placeholder="e.g. Bengaluru or Remote" required>
+              </div>
+              <div>
+                <label>Job Type *</label>
+                <select id="post-type">
+                  <option value="Full-Time">Full-Time</option>
+                  <option value="Internship">Internship</option>
+                  <option value="Remote">Remote</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div>
+                <label>Pay / Salary *</label>
+                <input type="text" id="post-pay" placeholder="e.g. ₹6,00,000 / year" required>
+              </div>
+              <div>
+                <label>Skills Needed *</label>
+                <input type="text" id="post-skills" placeholder="e.g. HTML, CSS, C++" required>
+              </div>
+            </div>
+
+            <label>About the Job *</label>
+            <textarea id="post-desc" rows="4" placeholder="Describe what the person will do..." required></textarea>
+
+            <button type="submit" class="btn btn-black">Submit Job</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           PAGE 5: ADMIN PANEL
+      ===================================================== -->
+      <section id="page-admin" class="page" style="display: none;">
+        <div class="page-head">
+          <div>
+            <h2>Admin Page</h2>
+            <p class="sub">Approve waiting jobs, delete listings, or update applicant status.</p>
+          </div>
+          <button id="quick-admin-btn" class="btn btn-yellow" onclick="enableAdmin()">Switch to Admin Role</button>
+        </div>
+
+        <div id="admin-notice" class="alert-box">
+          You are currently in <strong>Job Seeker</strong> mode. Click <strong>Switch to Admin Role</strong> to unlock admin controls.
+        </div>
+
+        <div id="admin-area">
+          <h3 style="margin-bottom: 10px;">All Job Posts</h3>
+          <div class="card table-wrap" style="margin-bottom: 28px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Job Title</th>
+                  <th>Company</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-jobs-table"></tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-bottom: 10px;">Applicant List</h3>
+          <div class="card table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Applicant</th>
+                  <th>Skills</th>
+                  <th>Job</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-apps-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>WorkBoard Job Portal • Group: RK4P26EFA13, RK4P26EFA14, RK4P26EFA15</span>
+        <button class="link-btn" onclick="resetDemo()">Reset Demo Data</button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       POPUP 1: LOGIN / REGISTER
+  ========================================================= -->
+  <div id="login-modal" class="modal-bg" onclick="bgClose(event, 'login-modal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Login or Create Account</h3>
+        <button class="btn btn-white btn-sm" onclick="closeModal('login-modal')">✕</button>
+      </div>
+      <form onsubmit="loginUser(event)" style="margin-top: 14px;">
+        <label>Your Name *</label>
+        <input type="text" id="login-name" placeholder="Enter your name" required>
+
+        <label>Email *</label>
+        <input type="email" id="login-email" placeholder="name@example.com" required>
+
+        <label>Password (min 4 characters) *</label>
+        <input type="password" id="login-pass" minlength="4" placeholder="••••" required>
+
+        <label>Choose Role *</label>
+        <select id="login-role">
+          <option value="seeker">Job Seeker</option>
+          <option value="admin">Admin / Company</option>
+        </select>
+
+        <button type="submit" class="btn btn-black full">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       POPUP 2: APPLY TO JOB
+  ========================================================= -->
+  <div id="apply-modal" class="modal-bg" onclick="bgClose(event, 'apply-modal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="apply-job-heading">Apply for Job</h3>
+        <button class="btn btn-white btn-sm" onclick="closeModal('apply-modal')">✕</button>
+      </div>
+      <form onsubmit="submitApply(event)" style="margin-top: 14px;">
+        <label>Your Name *</label>
+        <input type="text" id="apply-name" required>
+
+        <label>Your Email *</label>
+        <input type="email" id="apply-email" required>
+
+        <label>Short Note *</label>
+        <textarea id="apply-note" rows="3" placeholder="Why are you a good fit for this role?" required></textarea>
+
+        <button type="submit" class="btn btn-black full">Send Application</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       POPUP 3: JOB DETAILS
+  ========================================================= -->
+  <div id="details-modal" class="modal-bg" onclick="bgClose(event, 'details-modal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="det-title">Job Title</h3>
+        <button class="btn btn-white btn-sm" onclick="closeModal('details-modal')">✕</button>
+      </div>
+      <p id="det-company" class="company-line" style="margin-top: 6px;"></p>
+      <hr>
+      <p id="det-desc" style="margin-bottom: 14px;"></p>
+      <div id="det-skills" class="skill-row" style="margin-bottom: 18px;"></div>
+      <div class="btn-group">
+        <button id="det-apply-btn" class="btn btn-black">Apply Now</button>
+        <button class="btn btn-white" onclick="closeModal('details-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Popup -->
+  <div id="toast" class="toast">Done!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

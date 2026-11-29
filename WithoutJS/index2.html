@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkBoard — Simple Job Portal</title>
+  <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+  <!-- Hidden Radio Buttons for Page Switching (Pure CSS) -->
+  <input type="radio" name="page" id="nav-jobs" class="hidden-check" checked>
+  <input type="radio" name="page" id="nav-saved" class="hidden-check">
+  <input type="radio" name="page" id="nav-resume" class="hidden-check">
+  <input type="radio" name="page" id="nav-post" class="hidden-check">
+  <input type="radio" name="page" id="nav-admin" class="hidden-check">
+
+  <div class="app-layout">
+
+    <!-- =========================================================
+         LEFT SIDEBAR (Always Easy to Reach)
+    ========================================================= -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>WorkBoard</h1>
+      </div>
+      <p class="brand-note">Simple Job Portal</p>
+
+      <nav class="side-menu">
+        <label for="nav-jobs" class="menu-item">Find Jobs</label>
+        <label for="nav-saved" class="menu-item">Saved & Applied</label>
+        <label for="nav-resume" class="menu-item">My Resume</label>
+        <label for="nav-post" class="menu-item">Post a Job</label>
+        <label for="nav-admin" class="menu-item">Admin</label>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="user-box">
+          <strong>Robart Phukan</strong>
+          <span>Student • B.Tech CSE</span>
+        </div>
+        <a href="#login-popup" class="btn btn-yellow full-width">Login / Sign Up</a>
+      </div>
+    </aside>
+
+    <!-- =========================================================
+         RIGHT MAIN AREA
+    ========================================================= -->
+    <main class="main-area">
+
+      <!-- =======================================================
+           PAGE 1: FIND JOBS
+      ======================================================= -->
+      <section id="page-jobs" class="page">
+
+        <!-- Hidden Radio Buttons for Filtering Job Types -->
+        <input type="radio" name="type" id="type-all" class="hidden-check" checked>
+        <input type="radio" name="type" id="type-full" class="hidden-check">
+        <input type="radio" name="type" id="type-intern" class="hidden-check">
+        <input type="radio" name="type" id="type-remote" class="hidden-check">
+
+        <div class="top-header">
+          <div>
+            <h2>Open Jobs</h2>
+            <p class="muted">Pick a job type below or search by role and skill.</p>
+          </div>
+          <div class="count-pill">6 Jobs Open</div>
+        </div>
+
+        <!-- Simple Search Box -->
+        <form action="#page-jobs" class="search-box">
+          <input type="text" placeholder="Type a job title, company, or skill (e.g. HTML, C++, Analyst)...">
+          <button type="submit" class="btn btn-black">Search</button>
+        </form>
+
+        <!-- Working Pure-CSS Filter Buttons -->
+        <div class="filter-bar">
+          <label for="type-all" class="filter-tab">All Jobs</label>
+          <label for="type-full" class="filter-tab">Full-Time</label>
+          <label for="type-intern" class="filter-tab">Internship</label>
+          <label for="type-remote" class="filter-tab">Remote</label>
+        </div>
+
+        <!-- Horizontal Job Rows -->
+        <div class="job-list">
+
+          <!-- Job 1 -->
+          <div class="job-row intern">
+            <div class="job-info">
+              <div class="job-title-line">
+                <h3>Frontend Web Developer Intern</h3>
+                <span class="tag tag-yellow">Internship</span>
+              </div>
+              <p class="company-line">Verdant Studio • Bengaluru • <strong>₹20,000 / month</strong></p>
+              <p class="job-summary">Build clean web pages using HTML and CSS and make sure they work well on phones.</p>
+              <div class="skill-list">
+                <span class="skill">HTML</span>
+                <span class="skill">CSS</span>
+                <span class="skill">Web Design</span>
+              </div>
+            </div>
+            <div class="job-buttons">
+              <a href="#apply-popup" class="btn btn-black">Apply</a>
+              <input type="checkbox" id="bm-1" class="hidden-check" checked>
+              <label for="bm-1" class="save-btn"></label>
+              <a href="#info-popup-1" class="btn btn-outline">Read More</a>
+            </div>
+          </div>
+
+          <!-- Job 2 -->
+          <div class="job-row full">
+            <div class="job-info">
+              <div class="job-title-line">
+                <h3>Junior C++ Software Developer</h3>
+                <span class="tag tag-mint">Full-Time</span>
+              </div>
+              <p class="company-line">Kestrel Systems • Bengaluru • <strong>₹8,00,000 / year</strong></p>
+              <p class="job-summary">Write fast C++ programs, solve data structure problems, and test code with the team.</p>
+              <div class="skill-list">
+                <span class="skill">C++</span>
+                <span class="skill">DSA</span>
+                <span class="skill">Git</span>
+              </div>
+            </div>
+            <div class="job-buttons">
+              <a href="#apply-popup" class="btn btn-black">Apply</a>
+              <input type="checkbox" id="bm-2" class="hidden-check">
+              <label for="bm-2" class="save-btn"></label>
+              <a href="#info-popup-2" class="btn btn-outline">Read More</a>
+            </div>
+          </div>
+
+          <!-- Job 3 -->
+          <div class="job-row full">
+            <div class="job-info">
+              <div class="job-title-line">
+                <h3>Junior Data Analyst</h3>
+                <span class="tag tag-mint">Full-Time</span>
+              </div>
+              <p class="company-line">Northstar Shop • Hyderabad • <strong>₹6,50,000 / year</strong></p>
+              <p class="job-summary">Check daily sales numbers, make simple charts, and help the team spot trends.</p>
+              <div class="skill-list">
+                <span class="skill">Excel</span>
+                <span class="skill">SQL</span>
+                <span class="skill">Python</span>
+              </div>
+            </div>
+            <div class="job-buttons">
+              <a href="#apply-popup" class="btn btn-black">Apply</a>
+              <input type="checkbox" id="bm-3" class="hidden-check" checked>
+              <label for="bm-3" class="save-btn"></label>
+              <a href="#info-popup-1" class="btn btn-outline">Read More</a>
+            </div>
+          </div>
+
+          <!-- Job 4 -->
+          <div class="job-row remote">
+            <div class="job-info">
+              <div class="job-title-line">
+                <h3>Website Tester & Help Writer</h3>
+                <span class="tag tag-sky">Remote</span>
+              </div>
+              <p class="company-line">CedarWorks • Work From Home • <strong>₹25,000 / month</strong></p>
+              <p class="job-summary">Test new website buttons, report broken pages, and write easy help guides for users.</p>
+              <div class="skill-list">
+                <span class="skill">HTML</span>
+                <span class="skill">Testing</span>
+                <span class="skill">Writing</span>
+              </div>
+            </div>
+            <div class="job-buttons">
+              <a href="#apply-popup" class="btn btn-black">Apply</a>
+              <input type="checkbox" id="bm-4" class="hidden-check">
+              <label for="bm-4" class="save-btn"></label>
+              <a href="#info-popup-2" class="btn btn-outline">Read More</a>
+            </div>
+          </div>
+
+          <!-- Job 5 -->
+          <div class="job-row intern">
+            <div class="job-info">
+              <div class="job-title-line">
+                <h3>HTML & CSS Page Designer</h3>
+                <span class="tag tag-yellow">Internship</span>
+              </div>
+              <p class="company-line">Banyan Digital • Pune • <strong>₹18,000 / month</strong></p>
+              <p class="job-summary">Turn rough page sketches into real HTML and CSS websites with clean colors and fonts.</p>
+              <div class="skill-list">
+                <span class="skill">HTML</span>
+                <span class="skill">CSS</span>
+                <span class="skill">Flexbox</span>
+              </div>
+            </div>
+            <div class="job-buttons">
+              <a href="#apply-popup" class="btn btn-black">Apply</a>
+              <input type="checkbox" id="bm-5" class="hidden-check">
+              <label for="bm-5" class="save-btn"></label>
+              <a href="#info-popup-1" class="btn btn-outline">Read More</a>
+            </div>
+          </div>
+
+          <!-- Job 6 -->
+          <div class="job-row remote">
+            <div class="job-info">
+              <div class="job-title-line">
+                <h3>IT Support Assistant</h3>
+                <span class="tag tag-sky">Remote</span>
+              </div>
+              <p class="company-line">HarborGrid • Work From Home • <strong>₹5,50,000 / year</strong></p>
+              <p class="job-summary">Reply to user tech questions, check server status, and keep simple issue logs.</p>
+              <div class="skill-list">
+                <span class="skill">Linux</span>
+                <span class="skill">Support</span>
+                <span class="skill">Basics</span>
+              </div>
+            </div>
+            <div class="job-buttons">
+              <a href="#apply-popup" class="btn btn-black">Apply</a>
+              <input type="checkbox" id="bm-6" class="hidden-check">
+              <label for="bm-6" class="save-btn"></label>
+              <a href="#info-popup-2" class="btn btn-outline">Read More</a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =======================================================
+           PAGE 2: SAVED & APPLIED JOBS
+      ======================================================= -->
+      <section id="page-saved" class="page">
+        <div class="top-header">
+          <div>
+            <h2>Jobs You Applied To</h2>
+            <p class="muted">Check the latest update on your applications.</p>
+          </div>
+        </div>
+
+        <div class="box table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Job Name</th>
+                <th>Company</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Option</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Junior C++ Software Developer</strong></td>
+                <td>Kestrel Systems</td>
+                <td>14 Nov 2026</td>
+                <td><span class="tag tag-mint">Selected for Interview</span></td>
+                <td><a href="#info-popup-2" class="btn btn-outline btn-sm">See Job</a></td>
+              </tr>
+              <tr>
+                <td><strong>Frontend Web Developer Intern</strong></td>
+                <td>Verdant Studio</td>
+                <td>18 Nov 2026</td>
+                <td><span class="tag tag-yellow">Checking Resume</span></td>
+                <td><a href="#info-popup-1" class="btn btn-outline btn-sm">See Job</a></td>
+              </tr>
+              <tr>
+                <td><strong>IT Support Assistant</strong></td>
+                <td>HarborGrid</td>
+                <td>20 Nov 2026</td>
+                <td><span class="tag tag-sky">Sent</span></td>
+                <td><a href="#msg-cancel" class="btn btn-red btn-sm">Cancel</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 style="margin: 28px 0 12px;">Your Saved Jobs</h2>
+        <div class="job-list">
+          <div class="job-row">
+            <div class="job-info">
+              <h3>Frontend Web Developer Intern</h3>
+              <p class="company-line">Verdant Studio • Bengaluru • ₹20,000 / month</p>
+            </div>
+            <div class="job-buttons">
+              <a href="#apply-popup" class="btn btn-black">Apply</a>
+              <a href="#msg-removed" class="btn btn-outline">Remove</a>
+            </div>
+          </div>
+
+          <div class="job-row">
+            <div class="job-info">
+              <h3>Junior Data Analyst</h3>
+              <p class="company-line">Northstar Shop • Hyderabad • ₹6,50,000 / year</p>
+            </div>
+            <div class="job-buttons">
+              <a href="#apply-popup" class="btn btn-black">Apply</a>
+              <a href="#msg-removed" class="btn btn-outline">Remove</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           PAGE 3: MY RESUME
+      ======================================================= -->
+      <section id="page-resume" class="page">
+        <div class="top-header">
+          <div>
+            <h2>My Resume & Details</h2>
+            <p class="muted">Keep your info updated so companies can contact you.</p>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <!-- Form -->
+          <div class="box">
+            <h3>Edit Your Info</h3>
+            <form action="#msg-saved" style="margin-top: 14px;">
+              <label>Your Name *</label>
+              <input type="text" value="Robart Phukan" required>
+
+              <label>Email *</label>
+              <input type="email" value="robart.cse@university.edu" required>
+
+              <label>Your Skills *</label>
+              <input type="text" value="C++, HTML, CSS, Data Structures, Git" required>
+
+              <label>GitHub or LinkedIn Link</label>
+              <input type="url" value="https://github.com/Robart-Rave">
+
+              <label>About You *</label>
+              <textarea rows="4" required>First-year B.Tech Computer Science student. I build clean websites with HTML & CSS and solve C++ coding problems.</textarea>
+
+              <button type="submit" class="btn btn-black">Save Changes</button>
+            </form>
+          </div>
+
+          <!-- Resume Preview -->
+          <div class="box resume-card">
+            <span class="tag tag-mint">Your Resume Card</span>
+            <h3 style="margin-top: 12px; font-size: 22px;">Robart Phukan</h3>
+            <p class="muted">robart.cse@university.edu • B.Tech CSE Student</p>
+            <hr>
+            <p class="small-heading">Skills</p>
+            <div class="skill-list" style="margin-bottom: 16px;">
+              <span class="skill">C++</span>
+              <span class="skill">HTML</span>
+              <span class="skill">CSS</span>
+              <span class="skill">Data Structures</span>
+              <span class="skill">Git</span>
+            </div>
+            <p class="small-heading">Profile Link</p>
+            <p style="margin-bottom: 16px;">github.com/Robart-Rave</p>
+            <p class="small-heading">About</p>
+            <p class="muted">First-year B.Tech Computer Science student. I build clean websites with HTML & CSS and solve C++ coding problems.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           PAGE 4: POST A JOB
+      ======================================================= -->
+      <section id="page-post" class="page">
+        <div class="top-header">
+          <div>
+            <h2>Post a New Job</h2>
+            <p class="muted">Fill out the form below to list a job opening.</p>
+          </div>
+        </div>
+
+        <div class="box narrow-box">
+          <form action="#msg-posted">
+            <label>Job Title *</label>
+            <input type="text" placeholder="e.g. Junior Web Designer" required>
+
+            <label>Company Name *</label>
+            <input type="text" placeholder="e.g. Verdant Studio" required>
+
+            <div class="row-2">
+              <div>
+                <label>Place / City *</label>
+                <input type="text" placeholder="e.g. Bengaluru or Remote" required>
+              </div>
+              <div>
+                <label>Job Type *</label>
+                <select required>
+                  <option>Full-Time</option>
+                  <option>Internship</option>
+                  <option>Remote</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div>
+                <label>Pay / Salary *</label>
+                <input type="text" placeholder="e.g. ₹6,00,000 / year" required>
+              </div>
+              <div>
+                <label>Skills Needed *</label>
+                <input type="text" placeholder="e.g. HTML, CSS, C++" required>
+              </div>
+            </div>
+
+            <label>About the Job *</label>
+            <textarea rows="4" placeholder="Write what the person will do in this job..." required></textarea>
+
+            <button type="submit" class="btn btn-black">Post Job</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           PAGE 5: ADMIN PANEL
+      ======================================================= -->
+      <section id="page-admin" class="page">
+        <div class="top-header">
+          <div>
+            <h2>Admin Page</h2>
+            <p class="muted">Approve new jobs or update applicant results.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 10px;">New & Live Job Posts</h3>
+        <div class="box table-box" style="margin-bottom: 28px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>C++ Trainee</strong></td>
+                <td>Apex Labs</td>
+                <td>Full-Time</td>
+                <td><span class="tag tag-yellow">Waiting</span></td>
+                <td>
+                  <a href="#msg-approved" class="btn btn-mint btn-sm">Approve</a>
+                  <a href="#msg-deleted" class="btn btn-red btn-sm">Delete</a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Frontend Web Developer Intern</strong></td>
+                <td>Verdant Studio</td>
+                <td>Internship</td>
+                <td><span class="tag tag-mint">Live</span></td>
+                <td>
+                  <a href="#msg-deleted" class="btn btn-red btn-sm">Delete</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-bottom: 10px;">People Who Applied</h3>
+        <div class="box table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Skills</th>
+                <th>Job</th>
+                <th>Status</th>
+                <th>Update</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Robart Phukan</strong></td>
+                <td>C++, HTML, CSS</td>
+                <td>Junior C++ Software Developer</td>
+                <td><span class="tag tag-mint">Selected</span></td>
+                <td>
+                  <a href="#msg-selected" class="btn btn-mint btn-sm">Select</a>
+                  <a href="#msg-deleted" class="btn btn-red btn-sm">Reject</a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Ananya Sharma</strong></td>
+                <td>Excel, SQL, Python</td>
+                <td>Junior Data Analyst</td>
+                <td><span class="tag tag-yellow">New</span></td>
+                <td>
+                  <a href="#msg-selected" class="btn btn-mint btn-sm">Select</a>
+                  <a href="#msg-deleted" class="btn btn-red btn-sm">Reject</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer">
+        WorkBoard Job Portal • Group: RK4P26EFA13, RK4P26EFA14, RK4P26EFA15 • Pure HTML & CSS
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- =========================================================
+       POPUP WINDOWS (Pure CSS :target)
+  ========================================================= -->
+
+  <!-- Login / Sign Up Popup -->
+  <div id="login-popup" class="popup-bg">
+    <div class="popup-box">
+      <div class="popup-head">
+        <h3>Login or Create Account</h3>
+        <a href="#" class="btn btn-outline btn-sm">✕</a>
+      </div>
+      <form action="#msg-login" style="margin-top: 14px;">
+        <label>Your Name *</label>
+        <input type="text" placeholder="Enter your name" required>
+
+        <label>Email *</label>
+        <input type="email" placeholder="name@example.com" required>
+
+        <label>Password (4+ letters/numbers) *</label>
+        <input type="password" minlength="4" placeholder="••••" required>
+
+        <label>Account Type *</label>
+        <select>
+          <option>Job Seeker</option>
+          <option>Admin / Company</option>
+        </select>
+
+        <button type="submit" class="btn btn-black full-width">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Apply Popup -->
+  <div id="apply-popup" class="popup-bg">
+    <div class="popup-box">
+      <div class="popup-head">
+        <h3>Apply for This Job</h3>
+        <a href="#" class="btn btn-outline btn-sm">✕</a>
+      </div>
+      <form action="#msg-applied" style="margin-top: 14px;">
+        <label>Your Name *</label>
+        <input type="text" value="Robart Phukan" required>
+
+        <label>Your Email *</label>
+        <input type="email" value="robart.cse@university.edu" required>
+
+        <label>Short Note *</label>
+        <textarea rows="3" placeholder="Tell them why you want this job..." required></textarea>
+
+        <button type="submit" class="btn btn-black full-width">Send Application</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Job Details Popup 1 -->
+  <div id="info-popup-1" class="popup-bg">
+    <div class="popup-box">
+      <div class="popup-head">
+        <h3>Frontend Web Developer Intern</h3>
+        <a href="#" class="btn btn-outline btn-sm">✕</a>
+      </div>
+      <p class="company-line" style="margin-top: 6px;">Verdant Studio • Bengaluru • ₹20,000 / month</p>
+      <hr>
+      <p style="margin-bottom: 14px;">You will build clean, fast websites using HTML5 and CSS3, fix layout issues on mobile screens, and work with our design team.</p>
+      <div class="job-buttons">
+        <a href="#apply-popup" class="btn btn-black">Apply Now</a>
+        <a href="#" class="btn btn-outline">Close</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Job Details Popup 2 -->
+  <div id="info-popup-2" class="popup-bg">
+    <div class="popup-box">
+      <div class="popup-head">
+        <h3>Junior C++ Software Developer</h3>
+        <a href="#" class="btn btn-outline btn-sm">✕</a>
+      </div>
+      <p class="company-line" style="margin-top: 6px;">Kestrel Systems • Bengaluru • ₹8,00,000 / year</p>
+      <hr>
+      <p style="margin-bottom: 14px;">You will write clean C++ code, work with arrays, trees, and sorting algorithms, and help build reliable backend tools.</p>
+      <div class="job-buttons">
+        <a href="#apply-popup" class="btn btn-black">Apply Now</a>
+        <a href="#" class="btn btn-outline">Close</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONFIRMATION BANNERS (Pure CSS :target)
+  ========================================================= -->
+  <div id="msg-applied" class="notice">
+    <span>Application sent! Check "Saved & Applied".</span>
+    <a href="#">✕</a>
+  </div>
+  <div id="msg-saved" class="notice">
+    <span>Your resume has been saved!</span>
+    <a href="#">✕</a>
+  </div>
+  <div id="msg-posted" class="notice">
+    <span>Job sent to Admin for approval!</span>
+    <a href="#">✕</a>
+  </div>
+  <div id="msg-login" class="notice">
+    <span>You are now logged in!</span>
+    <a href="#">✕</a>
+  </div>
+  <div id="msg-approved" class="notice">
+    <span>Job is now live!</span>
+    <a href="#">✕</a>
+  </div>
+  <div id="msg-selected" class="notice">
+    <span>Candidate marked as Selected!</span>
+    <a href="#">✕</a>
+  </div>
+  <div id="msg-deleted" class="notice">
+    <span>Item deleted.</span>
+    <a href="#">✕</a>
+  </div>
+  <div id="msg-cancel" class="notice">
+    <span>Application cancelled.</span>
+    <a href="#">✕</a>
+  </div>
+  <div id="msg-removed" class="notice">
+    <span>Removed from saved jobs.</span>
+    <a href="#">✕</a>
+  </div>
+
+</body>
+</html>

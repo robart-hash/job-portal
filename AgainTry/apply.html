@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply &amp; Track Status - CareerRoute</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-box">CR</span>
+        <span>CareerRoute</span>
+      </a>
+      <a href="login.html" class="login-btn">Login or Create Account</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="floating-menu">
+      <a href="index.html" class="menu-item"><span>💼</span>Explore Jobs</a>
+      <a href="apply.html" class="menu-item active"><span>📋</span>My Applications</a>
+      <a href="profile.html" class="menu-item"><span>👤</span>My Profile</a>
+      <a href="post-job.html" class="menu-item"><span>➕</span>Post a Job</a>
+      <a href="post-job.html#admin-panel" class="menu-item"><span>🛡️</span>Admin Panel</a>
+    </nav>
+
+    <!-- Quick Job Application Form -->
+    <section class="card">
+      <h2 class="section-title">Quick Job Application</h2>
+      <p class="section-sub">Fill in your basic details to send your resume</p>
+
+      <form action="#tracker">
+        <div class="two-col">
+          <div class="form-box">
+            <label>Your Full Name *</label>
+            <input type="text" value="Aarav Kumar" required>
+          </div>
+          <div class="form-box">
+            <label>Select Company &amp; Role *</label>
+            <select required>
+              <option>Zomato — Frontend Web Developer</option>
+              <option>Razorpay — Software Engineer (SDE-1)</option>
+              <option>Swiggy — UI / Product Designer</option>
+              <option>Zerodha — Python &amp; Data Analyst Intern</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="form-box">
+            <label>Phone Number (10 Digits) *</label>
+            <input type="tel" value="9876543210" pattern="[0-9]{10}" required>
+          </div>
+          <div class="form-box">
+            <label>Upload Resume (PDF) *</label>
+            <input type="file" accept=".pdf" required>
+          </div>
+        </div>
+
+        <div class="form-box">
+          <label>Why should we hire you? *</label>
+          <textarea rows="3" placeholder="Write 2 lines about your HTML, CSS, or C++ skills..." required></textarea>
+        </div>
+
+        <button type="submit" class="mmt-btn btn-small">Submit Application</button>
+      </form>
+    </section>
+
+    <!-- Application Status Tracker -->
+    <section id="tracker" class="card">
+      <h2 class="section-title">My Application Status</h2>
+      <p class="section-sub">Track every stage of your submitted applications</p>
+
+      <div class="status-box">
+        <strong>Zomato — Frontend Web Developer</strong>
+        <p class="job-company">Applied on 25 Nov 2026 • Gurugram</p>
+        <div class="steps">
+          <div class="step-done">1. Applied ✓</div>
+          <div class="step-done">2. Shortlisted ✓</div>
+          <div class="step-now">3. Interview Today</div>
+          <div class="step-wait">4. Job Offer</div>
+        </div>
+      </div>
+
+      <div class="status-box">
+        <strong>Razorpay — Software Engineer (SDE-1)</strong>
+        <p class="job-company">Applied on 22 Nov 2026 • Bengaluru</p>
+        <div class="steps">
+          <div class="step-done">1. Applied ✓</div>
+          <div class="step-now">2. Resume Check</div>
+          <div class="step-wait">3. Coding Test</div>
+          <div class="step-wait">4. Job Offer</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Saved Jobs Table -->
+    <section id="saved-jobs" class="card">
+      <h2 class="section-title">Saved Jobs (2)</h2>
+      <p class="section-sub">Jobs you bookmarked to apply later</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Job Role</th>
+            <th>Salary</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Swiggy</strong></td>
+            <td>UI / Product Designer</td>
+            <td>₹10 - 14 LPA</td>
+            <td><a href="apply.html" class="link-blue">Apply Now</a></td>
+          </tr>
+          <tr>
+            <td><strong>Zerodha</strong></td>
+            <td>Python &amp; Data Analyst Intern</td>
+            <td>₹45,000 / month</td>
+            <td><a href="apply.html" class="link-blue">Apply Now</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-flex">
+      <span><strong>CareerRoute</strong> — Simple Job Board Portal</span>
+      <span>Group Roll No: RK4P26EFA13, RK4P26EFA14, RK4P26EFA15</span>
+    </div>
+  </footer>
+
+</body>
+</html>

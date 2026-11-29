@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerRoute - Find Jobs &amp; Internships</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Dark Navy Header -->
+  <header class="top-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-box">CR</span>
+        <span>CareerRoute</span>
+      </a>
+      <a href="login.html" class="login-btn">Login or Create Account</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Floating White Navigation Bar -->
+    <nav class="floating-menu">
+      <a href="index.html" class="menu-item active"><span>💼</span>Explore Jobs</a>
+      <a href="apply.html" class="menu-item"><span>📋</span>My Applications</a>
+      <a href="profile.html" class="menu-item"><span>👤</span>My Profile</a>
+      <a href="post-job.html" class="menu-item"><span>➕</span>Post a Job</a>
+      <a href="post-job.html#admin-panel" class="menu-item"><span>🛡️</span>Admin Panel</a>
+    </nav>
+
+    <!-- MakeMyTrip Style Search Box -->
+    <form class="search-card" action="#job-list">
+      <div class="search-top-tags">
+        <label><input type="radio" name="type" checked> Full-Time Jobs</label>
+        <label><input type="radio" name="type"> Internships</label>
+        <label><input type="radio" name="type"> Work From Home</label>
+      </div>
+
+      <div class="search-boxes">
+        <div class="s-box">
+          <label>JOB ROLE OR SKILL</label>
+          <input type="text" value="Software Developer" required>
+          <small>C++, Web, Python, Design</small>
+        </div>
+        <div class="s-box">
+          <label>CITY</label>
+          <select>
+            <option>Bengaluru</option>
+            <option>Gurugram / Delhi NCR</option>
+            <option>Hyderabad</option>
+            <option>Remote (Any City)</option>
+          </select>
+          <small>India's Top Tech Cities</small>
+        </div>
+        <div class="s-box">
+          <label>EXPERIENCE</label>
+          <select>
+            <option>Fresher (0 Years)</option>
+            <option>1 - 3 Years</option>
+            <option>3+ Years</option>
+          </select>
+          <small>College &amp; Entry Level</small>
+        </div>
+        <div class="s-box">
+          <label>SALARY</label>
+          <select>
+            <option>₹8 - 18 LPA</option>
+            <option>₹4 - 8 LPA</option>
+            <option>₹18+ LPA</option>
+          </select>
+          <small>Yearly Package</small>
+        </div>
+      </div>
+
+      <div class="search-btn-wrap">
+        <button type="submit" class="mmt-btn">SEARCH JOBS</button>
+      </div>
+    </form>
+
+    <!-- Top Hiring Drives (Zomato, Swiggy, Razorpay) -->
+    <section class="card">
+      <h2 class="section-title">Top Hiring Drives</h2>
+      <p class="section-sub">Direct hiring open this week for freshers and graduates</p>
+
+      <div class="drives-grid">
+        <div class="drive-card">
+          <div class="brand-banner brand-zomato">
+            <span class="brand-wordmark">zomato</span>
+            <span class="brand-tag">HIRING NOW</span>
+          </div>
+          <div class="drive-info">
+            <h4>Frontend Web Developer</h4>
+            <p>Gurugram • ₹12 - 16 LPA</p>
+            <a href="apply.html" class="link-blue">Apply Now →</a>
+          </div>
+        </div>
+
+        <div class="drive-card">
+          <div class="brand-banner brand-swiggy">
+            <span class="brand-wordmark">Swiggy</span>
+            <span class="brand-tag">URGENT</span>
+          </div>
+          <div class="drive-info">
+            <h4>Junior App Designer</h4>
+            <p>Bengaluru • ₹10 - 14 LPA</p>
+            <a href="apply.html" class="link-blue">Apply Now →</a>
+          </div>
+        </div>
+
+        <div class="drive-card">
+          <div class="brand-banner brand-razorpay">
+            <span class="brand-wordmark">Razorpay</span>
+            <span class="brand-tag">FRESHER</span>
+          </div>
+          <div class="drive-info">
+            <h4>Backend Engineer (SDE-1)</h4>
+            <p>Bengaluru • ₹16 - 22 LPA</p>
+            <a href="apply.html" class="link-blue">Apply Now →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Sidebar + Job Cards -->
+    <section id="job-list" class="main-grid">
+      <aside class="card">
+        <h3 class="section-title">Filter Jobs</h3>
+        <p class="section-sub">Pick your choice</p>
+
+        <div class="filter-group">
+          <h4>Work Mode</h4>
+          <label><input type="checkbox" checked> Work From Office</label>
+          <label><input type="checkbox" checked> Work From Home</label>
+          <label><input type="checkbox"> Hybrid</label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Job Category</h4>
+          <label><input type="checkbox" checked> Web Development</label>
+          <label><input type="checkbox" checked> Software &amp; C++</label>
+          <label><input type="checkbox"> Data &amp; Python</label>
+        </div>
+
+        <a href="index.html" class="btn-outline">Apply Filter</a>
+      </aside>
+
+      <div>
+        <!-- Job 1: Zomato -->
+        <div class="job-card">
+          <div class="job-left">
+            <div class="company-badge brand-zomato">zomato</div>
+            <div>
+              <h3>Frontend Web Developer (HTML &amp; CSS)</h3>
+              <p class="job-company">Zomato Ltd. • Gurugram • Fresher / 1 Yr</p>
+              <div class="tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Responsive Design</span>
+              </div>
+            </div>
+          </div>
+          <div class="job-right">
+            <span class="salary">₹12 - 16 LPA</span>
+            <div class="job-btns">
+              <a href="apply.html#saved-jobs" class="btn-outline">Save</a>
+              <a href="apply.html" class="mmt-btn btn-small">Apply Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 2: Razorpay -->
+        <div class="job-card">
+          <div class="job-left">
+            <div class="company-badge brand-razorpay">Razorpay</div>
+            <div>
+              <h3>Software Engineer — Payments Team</h3>
+              <p class="job-company">Razorpay • Bengaluru • 0 - 2 Yrs</p>
+              <div class="tags">
+                <span>C++</span>
+                <span>Data Structures</span>
+                <span>Problem Solving</span>
+              </div>
+            </div>
+          </div>
+          <div class="job-right">
+            <span class="salary">₹16 - 22 LPA</span>
+            <div class="job-btns">
+              <a href="apply.html#saved-jobs" class="btn-outline">Save</a>
+              <a href="apply.html" class="mmt-btn btn-small">Apply Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 3: Swiggy -->
+        <div class="job-card">
+          <div class="job-left">
+            <div class="company-badge brand-swiggy">Swiggy</div>
+            <div>
+              <h3>UI / Product Designer</h3>
+              <p class="job-company">Swiggy • Bengaluru (Hybrid) • Fresher</p>
+              <div class="tags">
+                <span>Page Layout</span>
+                <span>User Flow</span>
+                <span>Wireframes</span>
+              </div>
+            </div>
+          </div>
+          <div class="job-right">
+            <span class="salary">₹10 - 14 LPA</span>
+            <div class="job-btns">
+              <a href="apply.html#saved-jobs" class="btn-outline">Save</a>
+              <a href="apply.html" class="mmt-btn btn-small">Apply Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 4: Zerodha -->
+        <div class="job-card">
+          <div class="job-left">
+            <div class="company-badge brand-zerodha">Zerodha</div>
+            <div>
+              <h3>Python &amp; Data Analyst Intern</h3>
+              <p class="job-company">Zerodha • Work From Home • Student</p>
+              <div class="tags">
+                <span>Python</span>
+                <span>SQL</span>
+                <span>Excel</span>
+              </div>
+            </div>
+          </div>
+          <div class="job-right">
+            <span class="salary">₹45,000 / month</span>
+            <div class="job-btns">
+              <a href="apply.html#saved-jobs" class="btn-outline">Save</a>
+              <a href="apply.html" class="mmt-btn btn-small">Apply Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-flex">
+      <span><strong>CareerRoute</strong> — Simple Job Board Portal</span>
+      <span>Group Roll No: RK4P26EFA13, RK4P26EFA14, RK4P26EFA15</span>
+    </div>
+  </footer>
+
+</body>
+</html>

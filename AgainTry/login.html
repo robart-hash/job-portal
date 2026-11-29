@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Register - CareerRoute</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-box">CR</span>
+        <span>CareerRoute</span>
+      </a>
+      <a href="index.html" class="login-btn">← Back to Jobs</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="floating-menu">
+      <a href="index.html" class="menu-item"><span>💼</span>Explore Jobs</a>
+      <a href="apply.html" class="menu-item"><span>📋</span>My Applications</a>
+      <a href="profile.html" class="menu-item"><span>👤</span>My Profile</a>
+      <a href="post-job.html" class="menu-item"><span>➕</span>Post a Job</a>
+      <a href="post-job.html#admin-panel" class="menu-item"><span>🛡️</span>Admin Panel</a>
+    </nav>
+
+    <div class="two-col">
+      <!-- Login Form -->
+      <div class="card">
+        <h2 class="section-title">Login to Your Account</h2>
+        <p class="section-sub">Sign in to check your job updates</p>
+
+        <form action="index.html">
+          <div class="form-box">
+            <label>Email Address *</label>
+            <input type="email" placeholder="student@college.edu" required>
+          </div>
+          <div class="form-box">
+            <label>Password *</label>
+            <input type="password" placeholder="Enter password" minlength="6" required>
+          </div>
+          <button type="submit" class="mmt-btn btn-small">Login Now</button>
+        </form>
+      </div>
+
+      <!-- New User Register Form -->
+      <div class="card">
+        <h2 class="section-title">Create New Account</h2>
+        <p class="section-sub">Free sign-up for students and companies</p>
+
+        <form action="profile.html">
+          <div class="form-box">
+            <label>Full Name *</label>
+            <input type="text" placeholder="Enter your name" minlength="3" required>
+          </div>
+          <div class="form-box">
+            <label>Email Address *</label>
+            <input type="email" placeholder="you@gmail.com" required>
+          </div>
+          <div class="form-box">
+            <label>I am a *</label>
+            <select required>
+              <option value="student">Job Seeker / Student</option>
+              <option value="company">Company / Recruiter</option>
+            </select>
+          </div>
+          <div class="form-box">
+            <label>Create Password *</label>
+            <input type="password" placeholder="Minimum 6 characters" minlength="6" required>
+          </div>
+          <button type="submit" class="mmt-btn btn-small">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-flex">
+      <span><strong>CareerRoute</strong> — Simple Job Board Portal</span>
+      <span>Group Roll No: RK4P26EFA13, RK4P26EFA14, RK4P26EFA15</span>
+    </div>
+  </footer>
+
+</body>
+</html>

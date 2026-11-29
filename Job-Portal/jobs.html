@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Jobs - Real Openings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-flex">
+      <div class="nav-left">
+        <a href="index.html" class="logo">
+          <img src="job.png" alt="JobPortal">
+          <div class="logo-line"></div>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="jobs.html" class="active-link">Explore Jobs</a>
+          <a href="apply.html">My Applications</a>
+          <a href="profile.html">My Profile</a>
+        </nav>
+      </div>
+      <div class="nav-right">
+        <a href="admin.html" class="green-link">Employer Login</a>
+        <a href="login.html" class="btn-green">Candidate Login</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-banner">
+    <div class="container">
+      <h1>Explore Verified Jobs</h1>
+      <p class="small-text" style="margin-bottom:14px;">Type initials like "sof" or "ben" to get instant recommendations</p>
+
+      <!-- Search Bar + Compact Filter Icon on the Right -->
+      <div class="search-filter-row">
+        <form class="search-box" action="jobs.html" style="margin-bottom:0; flex:1;">
+          <input type="text" list="roles-db" placeholder="Search role or skill (e.g. Software Engineer)">
+          <datalist id="roles-db">
+            <option value="Software Engineer">
+            <option value="Software Developer (C++)">
+            <option value="Software Development Engineer (SDE - I)">
+            <option value="Quantitative Software Engineer">
+            <option value="Frontend Web Developer">
+            <option value="Backend Engineer">
+            <option value="Data Analyst">
+            <option value="UI / UX Designer">
+            <option value="Python Intern">
+            <option value="Operations Executive">
+          </datalist>
+
+          <select>
+            <option>All Experience</option>
+            <option>Fresher (0 Yrs)</option>
+            <option>1 - 3 Years</option>
+            <option>3+ Years</option>
+          </select>
+
+          <input type="text" list="cities-db" placeholder="Search city (e.g. Bengaluru)">
+          <datalist id="cities-db">
+            <option value="Bengaluru">
+            <option value="Gurugram">
+            <option value="Mumbai">
+            <option value="Hyderabad">
+            <option value="Pune">
+            <option value="Hong Kong">
+            <option value="Remote">
+          </datalist>
+
+          <button type="submit" class="btn-green">Search</button>
+        </form>
+
+        <!-- Compact Filter Dropdown Icon -->
+        <details class="filter-dropdown">
+          <summary class="filter-icon-btn" title="Filter Jobs">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="7" y1="12" x2="17" y2="12"></line>
+              <line x1="10" y1="18" x2="14" y2="18"></line>
+            </svg>
+            <span>Filters</span>
+          </summary>
+
+          <div class="filter-popover">
+            <div class="filter-group">
+              <p class="filter-title">Work Mode</p>
+              <label><input type="checkbox" checked> Work From Office</label>
+              <label><input type="checkbox" checked> Work From Home</label>
+              <label><input type="checkbox" checked> Hybrid</label>
+            </div>
+
+            <div class="filter-group">
+              <p class="filter-title">Job Type</p>
+              <label><input type="checkbox" checked> Full Time</label>
+              <label><input type="checkbox" checked> Internship</label>
+            </div>
+
+            <div class="filter-group">
+              <p class="filter-title">Salary Range</p>
+              <label><input type="checkbox" checked> ₹6 - 15 LPA</label>
+              <label><input type="checkbox" checked> ₹15 - 45 LPA+</label>
+            </div>
+
+            <a href="jobs.html" class="btn-green" style="width:100%; text-align:center;">Apply Filters</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Independent Scrollable Jobs Container -->
+  <div class="container" style="margin-bottom: 40px;">
+    <div class="jobs-header-bar">
+      <span class="small-text" style="margin:0;">Showing <strong>10</strong> verified openings • Scroll inside the list below</span>
+    </div>
+
+    <div class="jobs-scroll-box">
+
+      <!-- Job 1: Jane Street -->
+      <div class="job-item">
+        <div class="job-left">
+          <div class="company-icon"><img src="janestreet.png" alt="Jane Street"></div>
+          <div>
+            <h3>Quantitative Software Engineer (C++ / OCaml)</h3>
+            <p class="small-text">Jane Street Capital • Hong Kong / Remote • 0 - 2 Years</p>
+            <span class="tag">C++</span>
+            <span class="tag">Low Latency</span>
+            <span class="tag">Algorithms</span>
+          </div>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:8px;">$180,000 - $240,000 / yr</strong>
+          <a href="apply.html#saved" class="btn-outline">Save</a>
+          <a href="apply.html" class="btn-green">Apply</a>
+        </div>
+      </div>
+
+      <!-- Job 2: Google -->
+      <div class="job-item">
+        <div class="job-left">
+          <div class="company-icon"><img src="google.png" alt="Google"></div>
+          <div>
+            <h3>Software Engineer — AI &amp; Cloud Infrastructure</h3>
+            <p class="small-text">Google India • Bengaluru • 0 - 2 Years</p>
+            <span class="tag">C++</span>
+            <span class="tag">Python</span>
+            <span class="tag">Distributed Systems</span>
+          </div>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:8px;">₹32 - 45 LPA</strong>
+          <a href="apply.html#saved" class="btn-outline">Save</a>
+          <a href="apply.html" class="btn-green">Apply</a>
+        </div>
+      </div>
+
+      <!-- Job 3: Microsoft -->
+      <div class="job-item">
+        <div class="job-left">
+          <div class="company-icon"><img src="microsoft.png" alt="Microsoft"></div>
+          <div>
+            <h3>Software Development Engineer (SDE - I)</h3>
+            <p class="small-text">Microsoft India • Hyderabad (Hybrid) • Fresher</p>
+            <span class="tag">Data Structures</span>
+            <span class="tag">C++</span>
+            <span class="tag">Azure</span>
+          </div>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:8px;">₹28 - 38 LPA</strong>
+          <a href="apply.html#saved" class="btn-outline">Save</a>
+          <a href="apply.html" class="btn-green">Apply</a>
+        </div>
+      </div>
+
+      <!-- Job 4: Amazon -->
+      <div class="job-item">
+        <div class="job-left">
+          <div class="company-icon"><img src="amazon.jpg" alt="Amazon"></div>
+          <div>
+            <h3>Software Development Engineer I — AWS</h3>
+            <p class="small-text">Amazon Development Centre • Bengaluru • 0 - 1 Year</p>
+            <span class="tag">C++</span>
+            <span class="tag">Java</span>
+            <span class="tag">AWS</span>
+          </div>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:8px;">₹26 - 36 LPA</strong>
+          <a href="apply.html#saved" class="btn-outline">Save</a>
+          <a href="apply.html" class="btn-green">Apply</a>
+        </div>
+      </div>
+
+      <!-- Job 5: Razorpay -->
+      <div class="job-item">
+        <div class="job-left">
+          <div class="company-icon"><img src="Razorpay-Logo-1.png" alt="Razorpay"></div>
+          <div>
+            <h3>Software Engineer — Backend Systems</h3>
+            <p class="small-text">Razorpay Software Pvt. Ltd. • Bengaluru • 0 - 2 Years</p>
+            <span class="tag">C++</span>
+            <span class="tag">Data Structures</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:8px;">₹18 - 24 LPA</strong>
+          <a href="apply.html#saved" class="btn-outline">Save</a>
+          <a href="apply.html" class="btn-green">Apply</a>
+        </div>
+      </div>
+
+      <!-- Job 6: Zomato -->
+      <div class="job-item">
+        <div class="job-left">
+          <div class="company-icon"><img src="Zomato_logo.png" alt="Zomato"></div>
+          <div>
+            <h3>Frontend Web Developer (HTML &amp; CSS)</h3>
+            <p class="small-text">Zomato Ltd. • Gurugram • Fresher / 1 Year</p>
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">Responsive Design</span>
+          </div>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:8px;">₹12 - 16 LPA</strong>
+          <a href="apply.html#saved" class="btn-outline">Save</a>
+          <a href="apply.html" class="btn-green">Apply</a>
+        </div>
+      </div>
+
+      <!-- Job 7: Swiggy -->
+      <div class="job-item">
+        <div class="job-left">
+          <div class="company-icon"><img src="Swiggy-Symbol.png" alt="Swiggy"></div>
+          <div>
+            <h3>Associate Product Designer (UI / UX)</h3>
+            <p class="small-text">Swiggy Technologies • Bengaluru (Hybrid) • Fresher</p>
+            <span class="tag">Wireframing</span>
+            <span class="tag">User Flow</span>
+            <span class="tag">Figma</span>
+          </div>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:8px;">₹11 - 15 LPA</strong>
+          <a href="apply.html#saved" class="btn-outline">Save</a>
+          <a href="apply.html" class="btn-green">Apply</a>
+        </div>
+      </div>
+
+      <!-- Job 8: Uber -->
+      <div class="job-item">
+        <div class="job-left">
+          <div class="company-icon"><img src="5ij5qdSHFzJ2piPRuoTL5F.jpg" alt="Uber"></div>
+          <div>
+            <h3>Software Engineer — Maps &amp; Routing</h3>
+            <p class="small-text">Uber India • Hyderabad • 1 - 3 Years</p>
+            <span class="tag">C++</span>
+            <span class="tag">Algorithms</span>
+            <span class="tag">Linux</span>
+          </div>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:8px;">₹22 - 28 LPA</strong>
+          <a href="apply.html#saved" class="btn-outline">Save</a>
+          <a href="apply.html" class="btn-green">Apply</a>
+        </div>
+      </div>
+
+      <!-- Job 9: Paytm -->
+      <div class="job-item">
+        <div class="job-left">
+          <div class="company-icon"><img src="Paytm_Logo.png" alt="Paytm"></div>
+          <div>
+            <h3>Business &amp; Data Analyst Intern</h3>
+            <p class="small-text">Paytm Service Pvt. Ltd. • Noida / Remote • Student</p>
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Excel</span>
+          </div>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:8px;">₹40,000 / month</strong>
+          <a href="apply.html#saved" class="btn-outline">Save</a>
+          <a href="apply.html" class="btn-green">Apply</a>
+        </div>
+      </div>
+
+      <!-- Job 10: Zepto -->
+      <div class="job-item">
+        <div class="job-left">
+          <div class="company-icon"><img src="images.jpg" alt="Zepto"></div>
+          <div>
+            <h3>Supply Chain &amp; Operations Associate</h3>
+            <p class="small-text">Zepto Quick Commerce • Mumbai • Fresher</p>
+            <span class="tag">Operations</span>
+            <span class="tag">Analytics</span>
+            <span class="tag">Communication</span>
+          </div>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:8px;">₹7 - 9 LPA</strong>
+          <a href="apply.html#saved" class="btn-outline">Save</a>
+          <a href="apply.html" class="btn-green">Apply</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-col">
+          <a href="index.html" class="logo">
+            <img src="job.png" alt="Job-Dekho">
+            <div class="logo-line"></div>
+          </a>
+          <p class="small-text" style="margin-top:12px;">
+            India's trusted job portal connecting freshers and professionals with top Indian and global companies.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="jobs.html">Explore Jobs</a>
+          <a href="apply.html">My Applications</a>
+          <a href="profile.html">My Profile</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>For Employers</h4>
+          <a href="admin.html">Post a New Job</a>
+          <a href="admin.html">Admin Moderation</a>
+          <a href="login.html">Candidate Login</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Project Group</h4>
+          <p class="small-text">Roll No: RK4P26EFA13</p>
+          <p class="small-text">Roll No: RK4P26EFA14</p>
+          <p class="small-text">Roll No: RK4P26EFA15</p>
+        </div>
+      </div>
+
+      <div class="copyright-bar">
+        <span>© 2026 Job-Dekho. All Rights Reserved.</span>
+        <span>Privacy Policy • Terms &amp; Conditions • Security</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
